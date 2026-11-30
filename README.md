@@ -5,11 +5,11 @@
 </p>
 
 <p align="center">
-  <a href="https://openreview.net/forum?id=3VvdoCcVPU"><img src="https://img.shields.io/badge/Paper-OpenReview-8c1b13?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Paper"></a>
-  <a href="https://tue09.github.io/SWIFT.github.io/"><img src="https://img.shields.io/badge/Project-Page-ec4f6b?style=for-the-badge&logo=githubpages&logoColor=white" alt="Project page"></a>
-  <a href="https://tue09.github.io/SWIFT.github.io/#video"><img src="https://img.shields.io/badge/Demo-Video-7b4fe0?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video"></a>
-  <img src="https://img.shields.io/badge/NeurIPS-2025-f26b3a?style=for-the-badge" alt="NeurIPS 2025">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-2f6fe4?style=for-the-badge" alt="License: Apache 2.0"></a>
+  <a href="https://openreview.net/forum?id=3VvdoCcVPU"><img src="https://img.shields.io/badge/Paper-OpenReview-0f766e?style=for-the-badge&logo=readthedocs&logoColor=white" alt="Paper"></a>
+  <a href="https://tue09.github.io/SWIFT.github.io/"><img src="https://img.shields.io/badge/Project-Page-0891b2?style=for-the-badge&logo=githubpages&logoColor=white" alt="Project page"></a>
+  <a href="https://tue09.github.io/SWIFT.github.io/#video"><img src="https://img.shields.io/badge/Demo-Video-2563eb?style=for-the-badge&logo=youtube&logoColor=white" alt="Demo video"></a>
+  <img src="https://img.shields.io/badge/NeurIPS-2025-0d9488?style=for-the-badge" alt="NeurIPS 2025">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache_2.0-0f1e33?style=for-the-badge" alt="License: Apache 2.0"></a>
 </p>
 
 <p align="center">
@@ -39,7 +39,7 @@
     <img src="assets/swift_demo.gif" alt="Animated walkthrough of SWIFT: teacher-guided token importance and how token weights are aligned across different tokenizers" width="100%">
   </a>
   <br>
-  <sub>A stronger teacher scores every token, and SWIFT carries those weights across different tokenizers. <a href="https://tue09.github.io/SWIFT.github.io/#video"><b>Watch the full 95-second video →</b></a></sub>
+  <sub>A stronger teacher scores every token, and SWIFT carries those weights across different tokenizers. <a href="https://tue09.github.io/SWIFT.github.io/#video"><b>Watch the full 95-second video (with sound) →</b></a></sub>
 </p>
 
 ## 💡 Why SWIFT?
@@ -117,7 +117,7 @@ This covers all three cases: one teacher token split into several student tokens
 </p>
 <p align="center">
   <img src="assets/results_ablation.png" alt="Ablation on weight estimation over 4 iterations: SWIFT 46.94 to 47.46, contrastive 44.75 to 45.27, uniform 42.74 to 43.23, random 40.37 to 34.95, reversed 33.21 to 25.43" width="49%">
-  <img src="assets/results_cost.png" alt="Weight computation cost per iteration: SWIFT 3.07 h vs TIS-DPO (D) 15.25 h; training time per sample and peak GPU memory vs distillation baselines" width="49%">
+  <img src="assets/results_cost.png" alt="Hours per self-play iteration: SWIFT spends 3.07 h on token weights vs 15.25 h for TIS-DPO (D)" width="49%">
 </p>
 
 ### Knowledge distillation: Qwen2.5-7B-Instruct → GPT2-1.5B (ROUGE-L)
@@ -270,4 +270,4 @@ SWIFT builds on the ideas of [SPIN](https://arxiv.org/abs/2401.01335), [DPO](htt
 
 This project is licensed under the Apache License 2.0. See [LICENSE](LICENSE).
 
-<p align="center"><a href="https://tue09.github.io/SWIFT.github.io/"><img src="https://img.shields.io/badge/Visit_the_project_page-tue09.github.io%2FSWIFT.github.io-ec4f6b?style=flat-square" alt="Visit the project page"></a></p>
+<p align="center"><a href="https://tue09.github.io/SWIFT.github.io/"><img src="https://img.shields.io/badge/Visit_the_project_page-tue09.github.io%2FSWIFT.github.io-0891b2?style=flat-square" alt="Visit the project page"></a></p>
