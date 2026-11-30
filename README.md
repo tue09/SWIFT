@@ -96,6 +96,8 @@ This covers all three cases: one teacher token split into several student tokens
 
 ## 📊 Results
 
+All figures and tables below are taken directly from the paper.
+
 ### Alignment: Qwen1.5-1.8B student, Zephyr-7B-SFT teacher
 
 | Method | ARC | TruthfulQA | Winogrande | GSM8k | MMLU | HellaSwag | **Avg** |
@@ -109,42 +111,80 @@ This covers all three cases: one teacher token split into several student tokens
 | SPIN\* | 39.93 | **40.46** | 58.17 | 18.42 | 40.81 | 61.42 | 43.20 |
 | 🔥 **SWIFT\*** | 39.78 | 39.12 | **61.48** | **37.93** | **44.84** | 61.63 | **47.46** |
 
-<sub>HuggingFace Open LLM Leaderboard tasks. \* trained on Ultrachat200k SFT data only. † trained on UltraFeedback Binarized (62k GPT-4-labeled preference pairs). **Bold** = best student per column.</sub>
+<sub>Paper Table 1. HuggingFace Open LLM Leaderboard tasks. \* trained on Ultrachat200k SFT data only. † trained on UltraFeedback Binarized (62k GPT-4-labeled preference pairs). **Bold** = best student per column.</sub>
 
 <p align="center">
-  <img src="assets/results_avg.png" alt="Average score across methods: SWIFT 47.46, TIS-DPO 45.80, IPO 45.66, SPIN 43.20, DPO 43.17, TDPO 43.15, SFT 42.76" width="49%">
-  <img src="assets/results_mtbench.png" alt="MT-Bench pairwise comparison judged by GPT-4: SWIFT wins 44.4% vs SFT, 41.9% vs DPO, 44.4% vs SPIN" width="49%">
+  <img src="assets/paper_fig1a_mtbench.png" alt="Paper Figure 1a: MT-Bench pairwise comparison judged by GPT-4. SWIFT wins 44.4% vs SFT, 41.9% vs DPO and 44.4% vs SPIN" width="49%">
+  <img src="assets/paper_fig1b_reward.png" alt="Paper Figure 1b: during iteration 0, SWIFT's chosen reward rises and its rejected reward falls, while both SPIN rewards decline" width="49%">
+  <br>
+  <sub><b>Paper Figure 1.</b> Left: MT-Bench pairwise comparison with GPT-4 as the judge. Right: chosen and rejected rewards during iteration 0.</sub>
 </p>
+
 <p align="center">
-  <img src="assets/results_ablation.png" alt="Ablation on weight estimation over 4 iterations: SWIFT 46.94 to 47.46, contrastive 44.75 to 45.27, uniform 42.74 to 43.23, random 40.37 to 34.95, reversed 33.21 to 25.43" width="49%">
-  <img src="assets/results_cost.png" alt="Hours per self-play iteration: SWIFT spends 3.07 h on token weights vs 15.25 h for TIS-DPO (D)" width="49%">
+  <img src="assets/paper_fig2_iterations.png" alt="Paper Figure 2: SPIN vs SWIFT from SFT through iteration 3 on MMLU, HellaSwag and the average; SWIFT stays above SPIN at every iteration" width="90%">
+  <br>
+  <sub><b>Paper Figure 2.</b> SPIN vs. SWIFT across self-play iterations, starting from the same SFT model.</sub>
 </p>
+
+<table>
+<tr>
+<td valign="top" width="44%">
+
+**Ablation: token-weight estimation** (paper Table 3)
+
+| Methods | iter 0 | iter 1 | iter 2 | iter 3 |
+|---|:--:|:--:|:--:|:--:|
+| rand weight | 40.37 | 39.71 | 38.85 | 34.95 |
+| equal weight | 42.74 | 43.05 | 43.11 | 43.23 |
+| contrastive weight | 44.75 | 45.03 | 45.11 | 45.27 |
+| reverse weight | 33.21 | 31.05 | 27.88 | 25.43 |
+| 🔥 **SWIFT** | **46.94** | **47.12** | **47.02** | **47.46** |
+
+</td>
+<td valign="top" width="56%">
+
+**Time cost: SWIFT vs. TIS-DPO (D)** (paper Table 6)
+
+<table>
+<tr><th rowspan="2">Iter</th><th colspan="3">SWIFT</th><th colspan="3">TIS-DPO (D)</th></tr>
+<tr><th>Gen.</th><th>Weights</th><th>Train</th><th>Gen.</th><th>Weights</th><th>Train</th></tr>
+<tr><td align="center">0</td><td>0.52h</td><td><b>3.08h</b></td><td>6.03h</td><td>0.52h</td><td>15.33h</td><td>6.16h</td></tr>
+<tr><td align="center">1</td><td>0.51h</td><td><b>3.05h</b></td><td>6.13h</td><td>0.52h</td><td>15.24h</td><td>6.10h</td></tr>
+<tr><td align="center">2</td><td>0.52h</td><td><b>3.10h</b></td><td>6.01h</td><td>0.50h</td><td>15.15h</td><td>6.08h</td></tr>
+<tr><td align="center">3</td><td>0.49h</td><td><b>3.05h</b></td><td>6.10h</td><td>0.51h</td><td>15.28h</td><td>6.06h</td></tr>
+</table>
+
+</td>
+</tr>
+</table>
 
 ### Knowledge distillation: Qwen2.5-7B-Instruct → GPT2-1.5B (ROUGE-L)
 
 SWIFT uses the teacher for *reward-guided token weighting* rather than logit or hidden-state matching. Weights are computed once offline, so the teacher does not have to stay in memory during training.
 
-| Method | Dolly | Alpaca | S-NI | DialogSum | **Avg** |
+| Methods | Dolly | Alpaca | S-NI | Dialogue Sum | **Avg** |
 |---|:--:|:--:|:--:|:--:|:--:|
-| *Teacher* | *28.49* | *35.75* | *32.35* | *35.24* | *32.96* |
-| SFT | 21.83 | 27.15 | 23.16 | 30.74 | 25.72 |
-| ULD | 24.52 | 29.17 | 24.18 | 32.74 | 27.65 |
-| MinED | 25.52 | 30.41 | 25.09 | **33.83** | 28.71 |
-| DSKD | 25.38 | 30.48 | 25.92 | 33.82 | 28.90 |
-| 🔥 **SWIFT** | **25.94** | **30.69** | **26.43** | 33.74 | **29.20** |
+| *Teacher* | *28.49 ± 0.21* | *35.75 ± 0.25* | *32.35 ± 0.24* | *35.24 ± 0.08* | *32.96* |
+| SFT | 21.83 ± 0.28 | 27.15 ± 0.31 | 23.16 ± 0.15 | 30.74 ± 0.17 | 25.72 |
+| ULD | 24.52 ± 0.28 | 29.17 ± 0.22 | 24.18 ± 0.08 | 32.74 ± 0.35 | 27.65 |
+| MinED | 25.52 ± 0.44 | 30.41 ± 0.56 | 25.09 ± 0.25 | **33.83 ± 0.24** | 28.71 |
+| DSKD | 25.38 ± 0.46 | 30.48 ± 0.38 | 25.92 ± 0.18 | 33.82 ± 0.23 | 28.90 |
+| 🔥 **SWIFT** | **25.94 ± 0.32** | **30.69 ± 0.33** | **26.43 ± 0.19** | 33.74 ± 0.13 | **29.20** |
+
+<sub>Paper Table 2.</sub>
 
 <details>
-<summary><b>More results: larger backbones, reasoning &amp; agentic tasks, teacher quality, training dynamics</b></summary>
+<summary><b>More results: larger backbones, reasoning &amp; agentic tasks, teacher quality</b></summary>
 <br>
 
-**Larger backbones** (teacher Qwen3-32B, Open LLM Leaderboard average)
+**Larger backbones** (teacher Qwen3-32B, Open LLM Leaderboard average; paper Table 12)
 
 | Student | Base | DPO | SPIN | SWIFT |
 |---|:--:|:--:|:--:|:--:|
 | Mistral-7B-v0.1 | 59.34 | 59.55 | 60.17 | **63.50** |
 | Qwen2.5-7B-Instruct | 71.55 | 71.00 | 71.92 | **73.08** |
 
-**Reasoning and agentic tasks** (student Qwen2.5-7B-Instruct, teacher Qwen3-32B)
+**Reasoning and agentic tasks** (student Qwen2.5-7B-Instruct, teacher Qwen3-32B; paper Tables 10–11)
 
 | Benchmark | Base | DPO | SPIN | SWIFT |
 |---|:--:|:--:|:--:|:--:|
@@ -154,20 +194,13 @@ SWIFT uses the teacher for *reward-guided token weighting* rather than logit or 
 | ToolBench F1 ↑ | 40.51 | 40.63 | 40.73 | **42.08** |
 | ToolBench HalluRate ↓ | 1.60 | 1.44 | 1.42 | **1.40** |
 
-**Teacher quality** (student Qwen1.5-1.8B): stronger teachers help slightly, but SWIFT does not depend on a very capable teacher.
+**Teacher quality** (student Qwen1.5-1.8B; paper Table 13): stronger teachers help slightly, but SWIFT does not depend on a very capable teacher.
 
 | Teacher | Teacher avg | Student avg |
 |---|:--:|:--:|
 | Zephyr-7B-SFT-Full | 58.14 | 47.46 |
 | Qwen2.5-7B-Instruct | 71.54 | 47.82 |
 | Qwen3-32B | 75.63 | **48.07** |
-
-**Training dynamics.** In SPIN both chosen and rejected rewards decline; with SWIFT the chosen reward rises while the rejected reward falls (paper Fig. 1b). Across iterations SWIFT stays clearly above SPIN (paper Fig. 2).
-
-<p align="center">
-  <img src="assets/paper_fig1b_reward.png" alt="Training reward comparison between SWIFT and SPIN" width="49%">
-  <img src="assets/paper_fig2_iterations.png" alt="SPIN vs SWIFT across iterations on MMLU, HellaSwag and average" width="49%">
-</p>
 
 </details>
 
