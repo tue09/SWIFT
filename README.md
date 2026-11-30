@@ -67,7 +67,7 @@ Each SWIFT iteration has three steps:
 **Teacher-guided token importance.** A token gets a large weight when the teacher finds it much more likely than the student does:
 
 ```math
-\omega_t^{\text{raw}} = k\cdot\exp\Big(\mu\cdot\mathrm{clamp}\Big(\log\frac{\pi_{\theta^T}(y_t\mid x,y_{<t})}{\pi_{\theta^S}(y_t\mid x,y_{<t})},\,L,\,U\Big)\Big),\qquad k=\mu=1,\; L=-0.5,\; U=1.5
+\omega_t^{\text{raw}} = k\cdot\exp\Big(\mu\cdot\mathrm{clamp}\Big(\log\frac{\pi_{\theta^T}(y_t\mid x,y_{\lt t})}{\pi_{\theta^S}(y_t\mid x,y_{\lt t})},\,L,\,U\Big)\Big),\qquad k=\mu=1,\; L=-0.5,\; U=1.5
 ```
 
 **Weighted self-play objective.** Starting from token-level distribution matching, SWIFT arrives at an advantage-based objective in which the per-token log-ratios of the chosen answer $y$ and the self-generated answer $y'$ are reweighted by $\omega$ (paper, Eq. 13):
@@ -89,7 +89,7 @@ Teacher and student rarely share a tokenizer: the teacher may read "Taylor" as o
 Each student token $y_i^S$ in component $c_h$ averages over the teacher tokens $T(c_h)$ in the same component:
 
 ```math
-\omega_i^S=\frac{1}{|T(c_h)|}\sum_{y_r^T\in T(c_h)} k\cdot\exp\Big(\mu\cdot\mathrm{clamp}\Big(\log\frac{\pi_{\theta^T}(y_r^T\mid x,y^T_{<r})}{\pi_{\theta^S}(y_i^S\mid x,y^S_{<i})},\,L,\,U\Big)\Big)
+\omega_i^S=\frac{1}{|T(c_h)|}\sum_{y_r^T\in T(c_h)} k\cdot\exp\Big(\mu\cdot\mathrm{clamp}\Big(\log\frac{\pi_{\theta^T}(y_r^T\mid x,y^T_{\lt r})}{\pi_{\theta^S}(y_i^S\mid x,y^S_{\lt i})},\,L,\,U\Big)\Big)
 ```
 
 This covers all three cases: one teacher token split into several student tokens (`Taylor` → `Tay`, `lor`), one-to-one tokens (`ĠSwift`), and several teacher tokens merged into one student token (`Ġalgo`, `rithm` → `Ġalgorithm`). With a shared tokenizer the weights simply carry over, $\omega_t = \omega_t^{\text{raw}}$. Segmentation is $O(n)$ in the number of characters, and each model needs a single forward pass per response. Try it interactively on the [project page](https://tue09.github.io/SWIFT.github.io/#tokenizers).
